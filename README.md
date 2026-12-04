@@ -192,7 +192,7 @@ current. It takes about a second.
 ### 2. Ask what a change affects: `impact`
 
 ```sh
-nodimargo impact AccountService.save                    # who calls this? (upstream is the default)
+nodimargo impact save --file-path AccountService.cls     # who calls this method? (upstream is the default)
 nodimargo impact AccountService --direction downstream  # what does this depend on?
 nodimargo impact Account.Tier__c                        # everything that uses a field
 nodimargo impact Close_Opportunity_Flow                 # a flow by API name
@@ -200,7 +200,8 @@ nodimargo impact force-app/main/default/classes/Svc.cls # a whole file
 ```
 
 The target can be a class, method, field (`Object.Field`), object, flow,
-page, component or file path. Useful options:
+page, component or file path. Name a method on its own (`save`); when more
+than one class has it, add `--file-path` to pick the class. Useful options:
 
 | Option | Effect |
 |---|---|
@@ -532,7 +533,7 @@ systems of the same repository.
 | `NODIMARGO_HOME` | Registry and license directory (default `~/.nodimargo`) |
 | `NODIMARGO_DEFAULT_REPO` | Repo used when `--repo` is omitted |
 | `NODIMARGO_MCP_NAME` | MCP server name (default `nodimargo`) |
-| `NODIMARGO_IMPACT_DEFAULT_LIMIT` | MCP `impact` rows per depth on a first page (default 30). A call with `offset > 0` or `summaryOnly` and no `limit` uses 100 instead, as the CLI always does; pass `limit` on every page for a fixed page size |
+| `NODIMARGO_IMPACT_DEFAULT_LIMIT` | MCP `impact` rows per depth on a first page (default 30). A call with `offset > 0` or `summaryOnly` and no `limit` uses 100 instead; pass `limit` on every page for a fixed page size. The CLI is unaffected: it defaults to 500 rows per depth (`--limit`) |
 
 ## Known limitations
 
